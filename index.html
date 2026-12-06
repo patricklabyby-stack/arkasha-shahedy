@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a1219">
-<title>Аркаша против шахедов</title>
+<title>Против шахедов</title>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#0a1219;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -19,7 +19,10 @@ let W,H,dpr,u,cx,cy;var JB={x:0,y:0},sid=null;
 function fit(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;u=Math.max(.85,Math.min(1.3,Math.min(W,H*.6)/400));cx=W/2;cy=H*.55;if(sid===null){JB.x=100*u;JB.y=H-150*u}}
 addEventListener('resize',fit);fit();
 const WAVES=[5,10,15,20,40],TOTAL=90,B=90,MAXHP=20;
-const face=new Image();face.src="data:image/jpeg;base64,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";
+// Сюда можно вставить data:image/jpeg;base64,... своего изображения (только если у вас есть на него права или согласие человека)
+const FACE_SRC="";
+const face=new Image();
+if(FACE_SRC)face.src=FACE_SRC;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const turn=(a,b,t)=>a+(((b-a+Math.PI*3)%(Math.PI*2))-Math.PI)*t;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -53,7 +56,7 @@ function burst(bx,by,col,n,s){
 }
 function fire(){
  if(fireCd>0)return;fireCd=10;
- const mz=52; // длина ствола, пуля вылетает с кончика
+ const mz=52;
  notes.push({x:P.x+Math.cos(P.a)*mz,y:P.y+Math.sin(P.a)*mz,vx:Math.cos(P.a)*10,vy:Math.sin(P.a)*10,life:65});
  snd(520+Math.random()*120,.12,'sawtooth',.04,880);
 }
@@ -72,11 +75,8 @@ function step(){
  walk+=Math.hypot(mvx,mvy)*.32;
  const o=Math.hypot(P.x,P.y);if(o>1000){P.x*=1000/o;P.y*=1000/o}
  const firing=fid!==null||keys.Space||keys.KeyJ;
- // ствол смотрит прямо туда, куда тянем прицел пальцем на кнопке огня
  if(fid!==null&&manual)P.a=aimT;
- // без ручного прицела ствол смотрит по направлению движения (мгновенно, без доворота)
  else if(!mouseAim&&m>.05)P.a=Math.atan2(my,mx);
- // мышь: ствол уже направлен курсором в aimTo(), здесь ничего не меняем
  if(firing)fire();
  if(bannerT>0)bannerT--;
  else if(left>0){spT--;if(spT<=0){spawn();left--;spT=Math.max(30,80-wv*9)+(Math.random()*20|0)}}
@@ -164,17 +164,13 @@ function arrow(wx,wy){
 function player(){
  const sp=Math.min(1,Math.hypot(mvx,mvy)),ph=Math.sin(walk)*9*sp,dl=Math.hypot(mvx,mvy)||1,ux=mvx/dl,uy=mvy/dl;
  x.save();x.translate(cx,cy);
- // лазерный прицел (показывает направление ствола)
  x.strokeStyle='rgba(60,220,120,.45)';x.lineWidth=2;x.beginPath();x.moveTo(Math.cos(P.a)*54,Math.sin(P.a)*54);x.lineTo(Math.cos(P.a)*700,Math.sin(P.a)*700);x.stroke();
- // тень
  x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(4,24,28,11,0,0,7);x.fill();
- // ноги (шагают, когда идёшь)
  for(const s of[-1,1]){
   const o=ph*s,lx=7*s+ux*o,ly=13+uy*o;
   x.fillStyle='#3a4526';x.beginPath();x.arc(lx,ly,8,0,7);x.fill();
   x.fillStyle='#1d160f';x.beginPath();x.ellipse(lx+ux*3,ly+uy*3+4,8,6,0,0,7);x.fill();
  }
- // тело, руки и пистолет повёрнуты в сторону прицела
  x.save();x.rotate(P.a);
  const rc=fireCd>6?-3:0;
  x.fillStyle='#38421f';box(-18,-10,10,20,3);x.fill();
@@ -189,15 +185,20 @@ function player(){
  x.fillStyle='#d9a679';x.beginPath();x.arc(30+rc,-3,5,0,7);x.fill();x.beginPath();x.arc(30+rc,3,5,0,7);x.fill();
  if(fireCd>6){x.fillStyle='#ffe07d';x.beginPath();x.moveTo(52,0);x.lineTo(66,-6);x.lineTo(60,0);x.lineTo(66,6);x.closePath();x.fill();x.fillStyle='#fff';x.beginPath();x.arc(54,0,3,0,7);x.fill()}
  x.restore();
- // голова с лицом Аркаши (не вращается)
  const hb=Math.sin(walk*2)*1.2*sp,fl=Math.sin(fr*.4)*4;
  x.save();x.translate(0,-4+hb);
  x.fillStyle='#2f6fd0';x.beginPath();x.moveTo(-18,-12);x.lineTo(-34,-8+fl);x.lineTo(-30,-14+fl);x.lineTo(-18,-16);x.closePath();x.fill();
  x.fillStyle='#f5c453';x.beginPath();x.moveTo(-18,-9);x.lineTo(-32,-2+fl);x.lineTo(-28,-8+fl);x.lineTo(-18,-12);x.closePath();x.fill();
  x.save();x.beginPath();x.arc(0,0,21,0,7);x.clip();
- if(face.complete&&face.naturalWidth)x.drawImage(face,-21,-21,42,42);else{x.fillStyle='#e0b48a';x.fill()}
+ if(face.complete&&face.naturalWidth){x.drawImage(face,-21,-21,42,42)}
+ else{
+  // нейтральный нарисованный персонаж, если изображение не задано
+  x.fillStyle='#e0b48a';x.fillRect(-21,-21,42,42);
+  x.fillStyle='#5a3b22';x.beginPath();x.ellipse(0,-12,22,10,0,Math.PI,0);x.fill();
+  x.fillStyle='#2b1d12';x.beginPath();x.arc(-7,-1,2.2,0,7);x.arc(7,-1,2.2,0,7);x.fill();
+  x.strokeStyle='#8a4b3a';x.lineWidth=2.5;x.beginPath();x.arc(0,8,7,0.2,Math.PI-0.2);x.stroke();
+ }
  x.strokeStyle='rgba(15,30,15,.75)';x.lineWidth=3;x.lineCap='round';
- x.beginPath();x.moveTo(-15,8);x.lineTo(-7,13);x.moveTo(-15,13);x.lineTo(-8,17);x.moveTo(15,8);x.lineTo(7,13);x.moveTo(15,13);x.lineTo(8,17);x.stroke();
  x.fillStyle='#2f6fd0';x.fillRect(-22,-17,44,6);x.fillStyle='#f5c453';x.fillRect(-22,-11,44,3);
  x.restore();
  x.strokeStyle='#f5c453';x.lineWidth=2.5;x.beginPath();x.arc(0,0,21,0,7);x.stroke();
@@ -207,9 +208,6 @@ function player(){
 function hud(){
  const T=14,c=[14,14+105*u,14+170*u];
  txt('Баланс',c[0],T+14*u,13*u,'#9aa3b2');txt(kills*20,c[0]+30*u,T+46*u,34*u);x.fillStyle='#f5c453';x.beginPath();x.arc(c[0]+12*u,T+36*u,11*u,0,7);x.fill();
- 
- 
- 
  txt('Волна',c[2],T+14*u,13*u,'#9aa3b2');
  txt(Math.min(wv+1,5),c[2],T+46*u,34*u);txt('ещё '+(left+drones.length),c[2]+24*u,T+46*u,22*u,'#2fd06f');
  txt('HP',14,T+76*u,15*u,'#9aa3b2');
@@ -251,14 +249,14 @@ function draw(){
  }else{
   x.fillStyle='rgba(6,10,16,.8)';x.fillRect(0,0,W,H);
   if(st==='menu'){
-   txt('АРКАША',W/2,H*.28,64*u,'#f5c453','center');txt('ПРОТИВ ШАХЕДОВ',W/2,H*.28+44*u,38*u,'#fff','center');
+   txt('ГЕРОЙ',W/2,H*.28,64*u,'#f5c453','center');txt('ПРОТИВ ШАХЕДОВ',W/2,H*.28+44*u,38*u,'#fff','center');
    txt('5 волн · 90 шахедов · 20 монет за каждый',W/2,H*.28+80*u,18*u,'#9aa3b2','center');
-   txt('У Аркаши 20 HP. Каждый долетевший шахед — минус 1 HP.',W/2,H*.28+106*u,16*u,'#9aa3b2','center');
+   txt('У героя 20 HP. Каждый долетевший шахед — минус 1 HP.',W/2,H*.28+106*u,16*u,'#9aa3b2','center');
    btn('Играть');
   }else{
    txt(won?'ПОБЕДА!':'ПОРАЖЕНИЕ',W/2,H*.24,64*u,won?'#2fd06f':'#ff5a5a','center');
-   txt(won?'Аркаша отбил все волны':'Аркаша не выдержал',W/2,H*.24+36*u,22*u,'#cfd8e3','center');
-   const ln=[['Сбито шахедов',kills+' из '+TOTAL],['Заработано монет',kills*20],['Волн пройдено',(won?5:wv)+' из 5'],['Здоровье Аркаши',hp+' из '+MAXHP]];
+   txt(won?'Герой отбил все волны':'Герой не выдержал',W/2,H*.24+36*u,22*u,'#cfd8e3','center');
+   const ln=[['Сбито шахедов',kills+' из '+TOTAL],['Заработано монет',kills*20],['Волн пройдено',(won?5:wv)+' из 5'],['Здоровье героя',hp+' из '+MAXHP]];
    ln.forEach((r,i)=>{const y=H*.24+90*u+i*38*u;txt(r[0],W/2-140*u,y,20*u,'#9aa3b2');txt(r[1],W/2+140*u,y,24*u,'#fff','right')});
    btn('Играть снова');
   }
