@@ -41,7 +41,7 @@ let mvx=0,mvy=0,walk=0,fo=null,manual=false,aimT=0;const fk={x:0,y:0};
 const P={x:0,y:0,a:-Math.PI/2};
 let notes=[],drones=[],reconDrones=[],fpvDrones=[],parts=[],mouseAim=false;
 const keys={};
-function startWave(){left=WAVES[wv];bannerT=130;spT=60;reconT=200+(Math.random()*240|0);fpvQueue=wv===0?1:(1+(Math.random()<.6?1:0));fpvT=90+(Math.random()*90|0)}
+function startWave(){left=WAVES[wv];bannerT=130;spT=60;reconT=200+(Math.random()*240|0);fpvQueue=wv>=3?(1+(Math.random()<.6?1:0)):0;fpvT=110+(Math.random()*90|0)}
 function startGame(){
  P.x=0;P.y=0;P.a=-Math.PI/2;kills=0;reconKills=0;reconTotal=0;fpvKills=0;fpvTotal=0;fpvQueue=0;alertT=0;hp=MAXHP;wv=0;flash=0;fireCd=0;mvx=mvy=0;walk=0;manual=false;
  notes=[];drones=[];reconDrones=[];fpvDrones=[];parts=[];st='play';startWave();snd(440,.15,'triangle',.08,880);
