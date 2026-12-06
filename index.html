@@ -36,15 +36,15 @@ function snd(f,d,t,v,f2){
  o.connect(g);g.connect(ac.destination);o.start();o.stop(n+d)}catch(e){}
 }
 let st='menu',fr=0,kills=0,hp=MAXHP,wv=0,left=0,bannerT=0,spT=0,flash=0,fireCd=0,won=false,jx=0,jy=0,fid=null;
-let reconKills=0,reconTotal=0,reconT=0;
+let reconKills=0,reconTotal=0,reconT=0,fpvKills=0,fpvTotal=0,fpvT=0,alertT=0,alertTxt='';
 let mvx=0,mvy=0,walk=0,fo=null,manual=false,aimT=0;const fk={x:0,y:0};
 const P={x:0,y:0,a:-Math.PI/2};
-let notes=[],drones=[],reconDrones=[],parts=[],mouseAim=false;
+let notes=[],drones=[],reconDrones=[],fpvDrones=[],parts=[],mouseAim=false;
 const keys={};
-function startWave(){left=WAVES[wv];bannerT=130;spT=60;reconT=180+(Math.random()*240|0)}
+function startWave(){left=WAVES[wv];bannerT=130;spT=60;reconT=200+(Math.random()*240|0);fpvT=150+(Math.random()*260|0)}
 function startGame(){
- P.x=0;P.y=0;P.a=-Math.PI/2;kills=0;reconKills=0;reconTotal=0;hp=MAXHP;wv=0;flash=0;fireCd=0;mvx=mvy=0;walk=0;manual=false;
- notes=[];drones=[];reconDrones=[];parts=[];st='play';startWave();snd(440,.15,'triangle',.08,880);
+ P.x=0;P.y=0;P.a=-Math.PI/2;kills=0;reconKills=0;reconTotal=0;fpvKills=0;fpvTotal=0;alertT=0;hp=MAXHP;wv=0;flash=0;fireCd=0;mvx=mvy=0;walk=0;manual=false;
+ notes=[];drones=[];reconDrones=[];fpvDrones=[];parts=[];st='play';startWave();snd(440,.15,'triangle',.08,880);
 }
 function endGame(w){won=w;st='end';snd(w?660:90,.6,w?'triangle':'sawtooth',.1,w?1320:40)}
 function spawn(){
@@ -58,6 +58,14 @@ function spawnRecon(){
  const offset=(Math.random()-.5)*.8;
  reconDrones.push({x:px,y:py,a:Math.atan2(P.y-py,P.x-px)+offset,sp:2.8+wv*.2,life:650});
  reconTotal++;
+ alertTxt='РАЗВЕДДРОН В ВОЗДУХЕ';alertT=95;snd(740,.14,'sine',.07,980);
+}
+function spawnFpv(){
+ const a=Math.random()*6.283,r=Math.max(W,H)*.75+170;
+ const px=P.x+Math.cos(a)*r,py=P.y+Math.sin(a)*r;
+ fpvDrones.push({x:px,y:py,a:Math.atan2(P.y-py,P.x-px),sp:2.5+wv*.25,life:720});
+ fpvTotal++;
+ alertTxt='FPV-ДРОН ЛЕТИТ НА ТЕБЯ!';alertT=105;snd(310,.22,'sawtooth',.09,620);
 }
 function burst(bx,by,col,n,s){
  for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(.3+Math.random())*s;parts.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:2+Math.random()*3,col,life:25+Math.random()*15,max:40})}
@@ -73,7 +81,7 @@ function step(){
  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.life--}
  parts=parts.filter(p=>p.life>0);
  if(st!=='play')return;
- if(flash>0)flash--;if(fireCd>0)fireCd--;
+ if(flash>0)flash--;if(fireCd>0)fireCd--;if(alertT>0)alertT--;
  let mx=jx,my=jy;
  if(keys.ArrowLeft||keys.KeyA)mx-=1;if(keys.ArrowRight||keys.KeyD)mx+=1;
  if(keys.ArrowUp||keys.KeyW)my-=1;if(keys.ArrowDown||keys.KeyS)my+=1;
@@ -89,8 +97,9 @@ function step(){
  if(bannerT>0)bannerT--;
  else{
   if(reconT>0){reconT--;if(reconT===0&&Math.random()<.42)spawnRecon()}
+  if(fpvT>0){fpvT--;if(fpvT===0&&Math.random()<.45)spawnFpv()}
   if(left>0){spT--;if(spT<=0){spawn();left--;spT=Math.max(30,80-wv*9)+(Math.random()*20|0)}}
-  else if(!drones.length){wv++;if(wv>=5){endGame(true);return}startWave();snd(330,.2,'triangle',.07,660)}
+  else if(!drones.length&&!fpvDrones.length){wv++;if(wv>=5){endGame(true);return}startWave();snd(330,.2,'triangle',.07,660)}
  }
  for(const n of notes){n.x+=n.vx;n.y+=n.vy;n.life--}
  notes=notes.filter(n=>n.life>0);
@@ -114,13 +123,28 @@ function step(){
   if(dead){reconKills++;burst(r.x,r.y,'#4dc9ff',18,4);burst(r.x,r.y,'#ffffff',8,2.5);snd(240,.25,'triangle',.1,60);reconDrones.splice(i,1);continue}
   if(r.life<=0)reconDrones.splice(i,1);
  }
+ for(let i=fpvDrones.length-1;i>=0;i--){
+  const f=fpvDrones[i];
+  const dToP=dist(f,P);
+  f.a=turn(f.a,Math.atan2(P.y-f.y,P.x-f.x),dToP<240?.07:.045);
+  const curSp=f.sp+(dToP<260?1.35:0);
+  f.x+=Math.cos(f.a)*curSp;f.y+=Math.sin(f.a)*curSp;f.life--;
+  let dead=false;
+  for(let j=notes.length-1;j>=0;j--)if(dist(f,notes[j])<25){notes.splice(j,1);dead=true;break}
+  if(dead){fpvKills++;burst(f.x,f.y,'#ff9a2e',22,4.8);burst(f.x,f.y,'#ff3b3b',10,3);snd(180,.28,'sawtooth',.11,45);fpvDrones.splice(i,1);continue}
+  if(dToP<28){
+   fpvDrones.splice(i,1);hp=Math.max(0,hp-2);flash=28;burst(P.x,P.y,'#ff5500',30,6);snd(75,.55,'sawtooth',.16,28);
+   if(hp<=0){endGame(false);return}
+  }else if(f.life<=0)fpvDrones.splice(i,1);
+ }
 }
 function hit(px,py){
  if(Math.hypot(px-(W-34*u),py-(14+28*u))<20*u+8){mute=!mute;return true}
  return false;
 }
 const fb=()=>({x:W-80*u,y:H-170*u,r:58*u});
-const sb=()=>({x:W/2-110*u,y:H*(reconTotal>0?.70:.66),w:220*u,h:58*u});
+function getEndExtraCount(){return (reconTotal>0?1:0)+(fpvTotal>0?1:0)}
+const sb=()=>({x:W/2-110*u,y:H*(.66+getEndExtraCount()*.04),w:220*u,h:58*u});
 function aimTo(e){
  const px=e.clientX,py=e.clientY;
  if(e.pointerType==='mouse'){mouseAim=true;P.a=Math.atan2(py-cy,px-cx);return}
@@ -184,6 +208,20 @@ function world(){
   x.fillStyle=fr%14<7?'#4dc9ff':'#ffffff';x.beginPath();x.arc(2,0,2.5,0,7);x.fill();
   x.restore();
  }
+ for(const f of fpvDrones){
+  x.save();x.translate(f.x,f.y);x.rotate(f.a);
+  x.fillStyle='rgba(255,115,20,.24)';x.beginPath();x.arc(0,0,25,0,7);x.fill();
+  x.strokeStyle='#c97a38';x.lineWidth=2.5;
+  x.beginPath();x.moveTo(-13,-13);x.lineTo(13,13);x.moveTo(13,-13);x.lineTo(-13,13);x.stroke();
+  x.strokeStyle='rgba(255,190,110,.75)';x.lineWidth=1.6;
+  for(const [fx,fy] of [[-13,-13],[13,-13],[-13,13],[13,13]]){
+   x.beginPath();x.arc(fx,fy,6.5+(fr%2)*2,0,7);x.stroke();
+  }
+  x.fillStyle='#3b2214';x.strokeStyle='#ff8c24';x.lineWidth=2;
+  box(-8,-5,18,10,2);x.fill();x.stroke();
+  x.fillStyle=fr%10<5?'#ff3b3b':'#ffd04d';x.beginPath();x.arc(6,0,3.2,0,7);x.fill();
+  x.restore();
+ }
  for(const p of parts){x.globalAlpha=Math.max(0,p.life/p.max);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
  x.globalAlpha=1;x.restore();
 }
@@ -240,7 +278,7 @@ function player(){
 }
 function hud(){
  const T=14,c=[14,14+105*u,14+170*u];
- txt('Баланс',c[0],T+14*u,13*u,'#9aa3b2');txt(kills*20+reconKills*50,c[0]+30*u,T+46*u,34*u);x.fillStyle='#f5c453';x.beginPath();x.arc(c[0]+12*u,T+36*u,11*u,0,7);x.fill();
+ txt('Баланс',c[0],T+14*u,13*u,'#9aa3b2');txt(kills*20+reconKills*50+fpvKills*35,c[0]+30*u,T+46*u,34*u);x.fillStyle='#f5c453';x.beginPath();x.arc(c[0]+12*u,T+36*u,11*u,0,7);x.fill();
  txt('Волна',c[2],T+14*u,13*u,'#9aa3b2');
  txt(Math.min(wv+1,5),c[2],T+46*u,34*u);txt('ещё '+(left+drones.length),c[2]+24*u,T+46*u,22*u,'#2fd06f');
  txt('HP',14,T+76*u,15*u,'#9aa3b2');
@@ -270,11 +308,17 @@ function draw(){
  if(st==='play'){
   for(const d of drones)arrow(d.x,d.y);
   for(const r of reconDrones)arrow(r.x,r.y,'rgba(77,201,255,.85)');
+  for(const f of fpvDrones)arrow(f.x,f.y,'rgba(255,140,36,.95)');
  }
  player();
  if(flash>0){x.fillStyle=`rgba(255,40,40,${flash/60})`;x.fillRect(0,0,W,H)}
  if(st==='play'){
   hud();controls();
+  if(alertT>0&&bannerT<=0){
+   x.globalAlpha=Math.min(1,alertT/20)*(fr%12<8?1:.55);
+   txt(alertTxt,W/2,H*.18,26*u,'#ff9a2e','center');
+   x.globalAlpha=1;
+  }
   if(bannerT>0){
    x.globalAlpha=Math.min(1,bannerT/25);
    txt(`Волна ${wv+1} из 5`,W/2,H*.3,56*u,'#fff','center');
@@ -294,7 +338,8 @@ function draw(){
    txt(won?'Герой отбил все волны':'Герой не выдержал',W/2,H*.24+36*u,22*u,'#cfd8e3','center');
    const ln=[['Сбито шахедов',kills+' из '+TOTAL]];
    if(reconTotal>0)ln.push(['Сбито дронов',reconKills+' из '+reconTotal]);
-   ln.push(['Заработано монет',kills*20+reconKills*50],['Волн пройдено',(won?5:wv)+' из 5'],['Здоровье героя',hp+' из '+MAXHP]);
+   if(fpvTotal>0)ln.push(['Сбито FPV',fpvKills+' из '+fpvTotal]);
+   ln.push(['Заработано монет',kills*20+reconKills*50+fpvKills*35],['Волн пройдено',(won?5:wv)+' из 5'],['Здоровье героя',hp+' из '+MAXHP]);
    ln.forEach((r,i)=>{const y=H*.24+90*u+i*38*u;txt(r[0],W/2-140*u,y,20*u,'#9aa3b2');txt(r[1],W/2+140*u,y,24*u,'#fff','right')});
    btn('Играть снова');
   }
