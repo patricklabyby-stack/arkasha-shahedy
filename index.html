@@ -42,7 +42,9 @@ const P={x:0,y:0,a:-Math.PI/2};
 let notes=[],drones=[],reconDrones=[],fpvDrones=[],parts=[],mouseAim=false;
 const keys={};
 function startWave(){
- left=WAVES[wv];bannerT=130;spT=60;reconT=200+(Math.random()*240|0);
+ left=WAVES[wv];bannerT=130;spT=60;
+ // Разведдрон появляется только начиная с 3-й волны (wv >= 2)
+ reconT=wv>=2?(200+(Math.random()*240|0)):0;
  // FPV-дроны появляются только на 4-й (wv === 3) и 5-й (wv === 4) волнах
  fpvQueue=(wv===3||wv===4)?(1+(Math.random()<.6?1:0)):0;
  fpvT=110+(Math.random()*90|0);
@@ -58,6 +60,7 @@ function spawn(){
  drones.push({x:px,y:py,a:Math.atan2(P.y-py,P.x-px),sp:1.7+wv*.22+Math.random()*.3});
 }
 function spawnRecon(){
+ if(wv<2)return;
  const a=Math.random()*6.283,r=Math.max(W,H)*.75+160;
  const px=P.x+Math.cos(a)*r,py=P.y+Math.sin(a)*r;
  const offset=(Math.random()-.5)*.8;
@@ -102,7 +105,7 @@ function step(){
  if(firing)fire();
  if(bannerT>0)bannerT--;
  else{
-  if(reconT>0){reconT--;if(reconT===0&&Math.random()<.45)spawnRecon()}
+  if(wv>=2&&reconT>0){reconT--;if(reconT===0&&Math.random()<.45)spawnRecon()}
   if(wv>=3&&fpvQueue>0){fpvT--;if(fpvT<=0){spawnFpv();fpvQueue--;fpvT=240+(Math.random()*180|0)}}
   if(left>0){spT--;if(spT<=0){spawn();left--;spT=Math.max(30,80-wv*9)+(Math.random()*20|0)}}
   else if(!drones.length&&!fpvDrones.length){wv++;if(wv>=5){endGame(true);return}startWave();snd(330,.2,'triangle',.07,660)}
