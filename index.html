@@ -19,7 +19,7 @@ let W,H,dpr,u,cx,cy;var JB={x:0,y:0},sid=null;
 function fit(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;u=Math.max(.85,Math.min(1.3,Math.min(W,H*.6)/400));cx=W/2;cy=H*.55;if(sid===null){JB.x=100*u;JB.y=H-150*u}}
 addEventListener('resize',fit);fit();
 const WAVES=[5,10,15,20,40],TOTAL=90,B=90,MAXHP=20;
-const face=new Image();face.src="data:image/jpeg;base64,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";
+const face=new Image();face.src="data:image/jpeg;base64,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";
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const turn=(a,b,t)=>a+(((b-a+Math.PI*3)%(Math.PI*2))-Math.PI)*t;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -33,12 +33,13 @@ function snd(f,d,t,v,f2){
  o.connect(g);g.connect(ac.destination);o.start();o.stop(n+d)}catch(e){}
 }
 let st='menu',fr=0,kills=0,hp=MAXHP,wv=0,left=0,bannerT=0,spT=0,flash=0,fireCd=0,won=false,jx=0,jy=0,fid=null;
+let mvx=0,mvy=0,walk=0,fo=null,manual=false,aimT=0;const fk={x:0,y:0};
 const P={x:0,y:0,a:-Math.PI/2};
 let notes=[],drones=[],parts=[],mouseAim=false;
 const keys={};
 function startWave(){left=WAVES[wv];bannerT=130;spT=60}
 function startGame(){
- P.x=0;P.y=0;P.a=-Math.PI/2;kills=0;hp=MAXHP;wv=0;flash=0;fireCd=0;
+ P.x=0;P.y=0;P.a=-Math.PI/2;kills=0;hp=MAXHP;wv=0;flash=0;fireCd=0;mvx=mvy=0;walk=0;manual=false;
  notes=[];drones=[];parts=[];st='play';startWave();snd(440,.15,'triangle',.08,880);
 }
 function endGame(w){won=w;st='end';snd(w?660:90,.6,w?'triangle':'sawtooth',.1,w?1320:40)}
@@ -52,7 +53,8 @@ function burst(bx,by,col,n,s){
 }
 function fire(){
  if(fireCd>0)return;fireCd=10;
- notes.push({x:P.x+Math.cos(P.a)*30,y:P.y+Math.sin(P.a)*30,vx:Math.cos(P.a)*10,vy:Math.sin(P.a)*10,life:65});
+ const mz=52; // длина ствола, пуля вылетает с кончика
+ notes.push({x:P.x+Math.cos(P.a)*mz,y:P.y+Math.sin(P.a)*mz,vx:Math.cos(P.a)*10,vy:Math.sin(P.a)*10,life:65});
  snd(520+Math.random()*120,.12,'sawtooth',.04,880);
 }
 function step(){
@@ -64,11 +66,18 @@ function step(){
  let mx=jx,my=jy;
  if(keys.ArrowLeft||keys.KeyA)mx-=1;if(keys.ArrowRight||keys.KeyD)mx+=1;
  if(keys.ArrowUp||keys.KeyW)my-=1;if(keys.ArrowDown||keys.KeyS)my+=1;
- const m=Math.hypot(mx,my);
- if(m>.05){const k=Math.min(1,m)/m;P.x+=mx*k*3.6;P.y+=my*k*3.6}
+ const m=Math.hypot(mx,my),k=m>.05?Math.min(1,m)/m:0;
+ mvx=mx*k;mvy=my*k;
+ P.x+=mvx*3.6;P.y+=mvy*3.6;
+ walk+=Math.hypot(mvx,mvy)*.32;
  const o=Math.hypot(P.x,P.y);if(o>1000){P.x*=1000/o;P.y*=1000/o}
- if(fid===null&&m>.05&&!mouseAim)P.a=turn(P.a,Math.atan2(my,mx),.15);
- if(fid!==null||keys.Space||keys.KeyJ)fire();
+ const firing=fid!==null||keys.Space||keys.KeyJ;
+ // ствол смотрит прямо туда, куда тянем прицел пальцем на кнопке огня
+ if(fid!==null&&manual)P.a=aimT;
+ // без ручного прицела ствол смотрит по направлению движения (мгновенно, без доворота)
+ else if(!mouseAim&&m>.05)P.a=Math.atan2(my,mx);
+ // мышь: ствол уже направлен курсором в aimTo(), здесь ничего не меняем
+ if(firing)fire();
  if(bannerT>0)bannerT--;
  else if(left>0){spT--;if(spT<=0){spawn();left--;spT=Math.max(30,80-wv*9)+(Math.random()*20|0)}}
  else if(!drones.length){wv++;if(wv>=5){endGame(true);return}startWave();snd(330,.2,'triangle',.07,660)}
@@ -93,16 +102,21 @@ function hit(px,py){
 }
 const fb=()=>({x:W-80*u,y:H-170*u,r:58*u});
 const sb=()=>({x:W/2-110*u,y:H*.66,w:220*u,h:58*u});
-function aimTo(e){const f=fb(),px=e.clientX,py=e.clientY;
- if(e.pointerType==='mouse'){mouseAim=true;P.a=Math.atan2(py-cy,px-cx)}
- else if(Math.hypot(px-f.x,py-f.y)>14*u)P.a=Math.atan2(py-f.y,px-f.x)}
+function aimTo(e){
+ const px=e.clientX,py=e.clientY;
+ if(e.pointerType==='mouse'){mouseAim=true;P.a=Math.atan2(py-cy,px-cx);return}
+ if(!fo)return;
+ const dx=px-fo.x,dy=py-fo.y,d=Math.hypot(dx,dy),lim=44*u;
+ manual=d>22*u;if(manual)aimT=Math.atan2(dy,dx);
+ const s=d>lim?lim/d:1;fk.x=dx*s;fk.y=dy*s;
+}
 cv.addEventListener('pointerdown',e=>{
  e.preventDefault();const px=e.clientX,py=e.clientY;
  if(ac&&ac.state==='suspended')ac.resume();
  if(hit(px,py))return;
  if(st!=='play'){const b=sb();if(px>b.x&&px<b.x+b.w&&py>b.y&&py<b.y+b.h)startGame();return}
  const f=fb();
- if(e.pointerType==='mouse'||Math.hypot(px-f.x,py-f.y)<f.r+10){fid=e.pointerId;cv.setPointerCapture(e.pointerId);aimTo(e);return}
+ if(e.pointerType==='mouse'||Math.hypot(px-f.x,py-f.y)<f.r+16){fid=e.pointerId;fo={x:px,y:py};fk.x=fk.y=0;manual=false;cv.setPointerCapture(e.pointerId);aimTo(e);return}
  if(sid===null&&px<W*.55){sid=e.pointerId;JB.x=px;JB.y=py;jx=jy=0;cv.setPointerCapture(e.pointerId)}
 });
 cv.addEventListener('pointermove',e=>{
@@ -112,7 +126,7 @@ cv.addEventListener('pointermove',e=>{
  if(m>R){JB.x+=dx/m*(m-R);JB.y+=dy/m*(m-R);dx=dx/m*R;dy=dy/m*R}
  jx=dx/R;jy=dy/R;
 });
-const up=e=>{if(e.pointerId===sid){sid=null;jx=jy=0;JB.x=100*u;JB.y=H-150*u}if(e.pointerId===fid)fid=null};
+const up=e=>{if(e.pointerId===sid){sid=null;jx=jy=0;JB.x=100*u;JB.y=H-150*u}if(e.pointerId===fid){fid=null;manual=false;fk.x=fk.y=0}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 addEventListener('keydown',e=>{keys[e.code]=1;if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(st!=='play')startGame()}if(e.code==='KeyM')mute=!mute;if(e.code.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>{keys[e.code]=0});
@@ -148,21 +162,46 @@ function arrow(wx,wy){
  x.beginPath();x.moveTo(14,0);x.lineTo(-10,-10);x.lineTo(-5,0);x.lineTo(-10,10);x.closePath();x.fill();x.restore();
 }
 function player(){
- const fl=Math.sin(fr*.3)*5;
+ const sp=Math.min(1,Math.hypot(mvx,mvy)),ph=Math.sin(walk)*9*sp,dl=Math.hypot(mvx,mvy)||1,ux=mvx/dl,uy=mvy/dl;
  x.save();x.translate(cx,cy);
- x.strokeStyle='rgba(60,220,120,.5)';x.lineWidth=2;x.beginPath();x.moveTo(Math.cos(P.a)*30,Math.sin(P.a)*30);x.lineTo(Math.cos(P.a)*700,Math.sin(P.a)*700);x.stroke();
- x.save();x.rotate(P.a+Math.PI/2);
- x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(4,22,30,10,0,0,7);x.fill();
- x.fillStyle='#6b4423';
- x.beginPath();x.moveTo(-12,-4);x.lineTo(-52,10+fl);x.lineTo(-44,-6+fl);x.lineTo(-26,-16);x.closePath();x.fill();
- x.beginPath();x.moveTo(12,-4);x.lineTo(52,10+fl);x.lineTo(44,-6+fl);x.lineTo(26,-16);x.closePath();x.fill();
- x.fillStyle='#4a5a2e';box(-14,-6,28,32,6);x.fill();
- x.fillStyle='#2f6fd0';x.fillRect(-6,6,5,4);x.fillStyle='#f5c453';x.fillRect(1,6,5,4);
+ // лазерный прицел (показывает направление ствола)
+ x.strokeStyle='rgba(60,220,120,.45)';x.lineWidth=2;x.beginPath();x.moveTo(Math.cos(P.a)*54,Math.sin(P.a)*54);x.lineTo(Math.cos(P.a)*700,Math.sin(P.a)*700);x.stroke();
+ // тень
+ x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(4,24,28,11,0,0,7);x.fill();
+ // ноги (шагают, когда идёшь)
+ for(const s of[-1,1]){
+  const o=ph*s,lx=7*s+ux*o,ly=13+uy*o;
+  x.fillStyle='#3a4526';x.beginPath();x.arc(lx,ly,8,0,7);x.fill();
+  x.fillStyle='#1d160f';x.beginPath();x.ellipse(lx+ux*3,ly+uy*3+4,8,6,0,0,7);x.fill();
+ }
+ // тело, руки и пистолет повёрнуты в сторону прицела
+ x.save();x.rotate(P.a);
+ const rc=fireCd>6?-3:0;
+ x.fillStyle='#38421f';box(-18,-10,10,20,3);x.fill();
+ x.strokeStyle='#4a5a2e';x.lineWidth=8;x.lineCap='round';
+ x.beginPath();x.moveTo(0,-17);x.lineTo(30+rc,-3);x.stroke();
+ x.beginPath();x.moveTo(0,17);x.lineTo(30+rc,3);x.stroke();
+ x.fillStyle='#55672f';x.beginPath();x.ellipse(0,0,13,21,0,0,7);x.fill();
+ x.strokeStyle='#2f3a1c';x.lineWidth=2;x.stroke();
+ x.fillStyle='#2f6fd0';x.fillRect(-2,-19,5,3);x.fillStyle='#f5c453';x.fillRect(-2,-16,5,3);
+ x.fillStyle='#161a20';box(26+rc,-4,26,8,2);x.fill();
+ x.fillStyle='#39414d';x.fillRect(28+rc,-3,20,2);
+ x.fillStyle='#d9a679';x.beginPath();x.arc(30+rc,-3,5,0,7);x.fill();x.beginPath();x.arc(30+rc,3,5,0,7);x.fill();
+ if(fireCd>6){x.fillStyle='#ffe07d';x.beginPath();x.moveTo(52,0);x.lineTo(66,-6);x.lineTo(60,0);x.lineTo(66,6);x.closePath();x.fill();x.fillStyle='#fff';x.beginPath();x.arc(54,0,3,0,7);x.fill()}
  x.restore();
- x.save();x.beginPath();x.arc(0,-4,22,0,7);x.clip();
- if(face.complete&&face.naturalWidth)x.drawImage(face,-22,-26,44,44);else{x.fillStyle='#e0b48a';x.fill()}
+ // голова с лицом Аркаши (не вращается)
+ const hb=Math.sin(walk*2)*1.2*sp,fl=Math.sin(fr*.4)*4;
+ x.save();x.translate(0,-4+hb);
+ x.fillStyle='#2f6fd0';x.beginPath();x.moveTo(-18,-12);x.lineTo(-34,-8+fl);x.lineTo(-30,-14+fl);x.lineTo(-18,-16);x.closePath();x.fill();
+ x.fillStyle='#f5c453';x.beginPath();x.moveTo(-18,-9);x.lineTo(-32,-2+fl);x.lineTo(-28,-8+fl);x.lineTo(-18,-12);x.closePath();x.fill();
+ x.save();x.beginPath();x.arc(0,0,21,0,7);x.clip();
+ if(face.complete&&face.naturalWidth)x.drawImage(face,-21,-21,42,42);else{x.fillStyle='#e0b48a';x.fill()}
+ x.strokeStyle='rgba(15,30,15,.75)';x.lineWidth=3;x.lineCap='round';
+ x.beginPath();x.moveTo(-15,8);x.lineTo(-7,13);x.moveTo(-15,13);x.lineTo(-8,17);x.moveTo(15,8);x.lineTo(7,13);x.moveTo(15,13);x.lineTo(8,17);x.stroke();
+ x.fillStyle='#2f6fd0';x.fillRect(-22,-17,44,6);x.fillStyle='#f5c453';x.fillRect(-22,-11,44,3);
  x.restore();
- x.strokeStyle='#f5c453';x.lineWidth=2.5;x.beginPath();x.arc(0,-4,22,0,7);x.stroke();
+ x.strokeStyle='#f5c453';x.lineWidth=2.5;x.beginPath();x.arc(0,0,21,0,7);x.stroke();
+ x.restore();
  x.restore();
 }
 function hud(){
@@ -187,6 +226,7 @@ function controls(){
  x.strokeStyle='#fff';x.beginPath();x.arc(f.x,f.y,f.r*.38,0,7);
  x.moveTo(f.x-f.r*.6,f.y);x.lineTo(f.x-f.r*.2,f.y);x.moveTo(f.x+f.r*.2,f.y);x.lineTo(f.x+f.r*.6,f.y);
  x.moveTo(f.x,f.y-f.r*.6);x.lineTo(f.x,f.y-f.r*.2);x.moveTo(f.x,f.y+f.r*.2);x.lineTo(f.x,f.y+f.r*.6);x.stroke();
+ if(fid!==null&&manual){x.fillStyle='#fff';x.beginPath();x.arc(f.x+fk.x,f.y+fk.y,13*u,0,7);x.fill()}
  x.globalAlpha=.85;x.fillStyle='#0d1218';x.strokeStyle='#8791a1';box(f.x-70*u,f.y-f.r-52*u,140*u,38*u,19*u);x.fill();x.stroke();
  txt('Пистолет',f.x,f.y-f.r-26*u,20*u,'#fff','center');
  x.globalAlpha=1;
@@ -205,7 +245,7 @@ function draw(){
    x.globalAlpha=Math.min(1,bannerT/25);
    txt(`Волна ${wv+1} из 5`,W/2,H*.3,56*u,'#fff','center');
    txt('Шахедов: '+WAVES[wv],W/2,H*.3+38*u,28*u,'#2fd06f','center');
-   if(wv===0){txt('Левый джойстик — движение, правая кнопка — прицел и огонь',W/2,H*.3+80*u,17*u,'#cfd8e3','center');txt('Веди пальцем по кнопке, чтобы целиться (мышь: курсор + клик)',W/2,H*.3+106*u,17*u,'#cfd8e3','center')}
+   if(wv===0){txt('Левый джойстик: движение. Кнопка огня справа: стреляет туда, куда смотрит ствол',W/2,H*.3+80*u,17*u,'#cfd8e3','center');txt('Ствол смотрит туда, куда идёшь. Тяни палец по кнопке огня, чтобы прицелиться (мышь: курсор + клик)',W/2,H*.3+106*u,17*u,'#cfd8e3','center')}
    x.globalAlpha=1;
   }
  }else{
