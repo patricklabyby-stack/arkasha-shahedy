@@ -18,7 +18,7 @@ const cv=document.getElementById('c'),x=cv.getContext('2d');
 let W,H,dpr,u,cx,cy;var JB={x:0,y:0},sid=null;
 function fit(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;u=Math.max(.85,Math.min(1.3,Math.min(W,H*.6)/400));cx=W/2;cy=H*.55;if(sid===null){JB.x=100*u;JB.y=H-150*u}}
 addEventListener('resize',fit);fit();
-const WAVES=[5,10,15,20,40,50,60],FPV_WAVES=[0,0,2,3,5,7,10],MEDKIT_WAVES=[0,0,0,1,1,1,1],MEDKIT_HEAL=5,TOTAL=200,B=90,MAXHP=20;
+const WAVES=[5,10,15,20,30,35,40],FPV_WAVES=[0,0,2,3,5,7,10],TOTAL=155,B=90,MAXHP=20;
 // Сюда можно вставить data:image/jpeg;base64,... своего изображения (только если у вас есть на него права или согласие человека)
 const FACE_SRC="data:image/jpeg;base64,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";
 const face=new Image();
@@ -37,10 +37,9 @@ function snd(f,d,t,v,f2){
 }
 let st='menu',fr=0,kills=0,hp=MAXHP,wv=0,left=0,bannerT=0,spT=0,flash=0,fireCd=0,won=false,jx=0,jy=0,fid=null;
 let reconKills=0,reconTotal=0,reconT=0,fpvKills=0,fpvTotal=0,fpvT=0,fpvQueue=0,alertT=0,alertTxt='';
-let medkitQueue=0,medkitT=0,medkitsCollected=0;
 let mvx=0,mvy=0,walk=0,fo=null,manual=false,aimT=0;const fk={x:0,y:0};
 const P={x:0,y:0,a:-Math.PI/2};
-let notes=[],drones=[],reconDrones=[],fpvDrones=[],medkits=[],parts=[],mouseAim=false;
+let notes=[],drones=[],reconDrones=[],fpvDrones=[],parts=[],mouseAim=false;
 const keys={};
 function startWave(){
  left=WAVES[wv];bannerT=130;spT=55;
@@ -49,13 +48,10 @@ function startWave(){
  // FPV-дроны строго по таблице волн
  fpvQueue=FPV_WAVES[wv]||0;
  fpvT=fpvQueue>0?(95+(Math.random()*80|0)):0;
- // Аптечки появляются только на волнах 4–7 (wv >= 3)
- medkitQueue=MEDKIT_WAVES[wv]||0;
- medkitT=medkitQueue>0?(260+(Math.random()*160|0)):0;
 }
 function startGame(){
- P.x=0;P.y=0;P.a=-Math.PI/2;kills=0;reconKills=0;reconTotal=0;fpvKills=0;fpvTotal=0;fpvQueue=0;medkitQueue=0;medkitsCollected=0;alertT=0;hp=MAXHP;wv=0;flash=0;fireCd=0;mvx=mvy=0;walk=0;manual=false;
- notes=[];drones=[];reconDrones=[];fpvDrones=[];medkits=[];parts=[];st='play';startWave();snd(440,.15,'triangle',.08,880);
+ P.x=0;P.y=0;P.a=-Math.PI/2;kills=0;reconKills=0;reconTotal=0;fpvKills=0;fpvTotal=0;fpvQueue=0;alertT=0;hp=MAXHP;wv=0;flash=0;fireCd=0;mvx=mvy=0;walk=0;manual=false;
+ notes=[];drones=[];reconDrones=[];fpvDrones=[];parts=[];st='play';startWave();snd(440,.15,'triangle',.08,880);
 }
 function endGame(w){won=w;st='end';snd(w?660:90,.6,w?'triangle':'sawtooth',.1,w?1320:40)}
 function spawn(){
@@ -78,11 +74,6 @@ function spawnFpv(){
  fpvDrones.push({x:px,y:py,a:Math.atan2(P.y-py,P.x-px),sp:2.4+Math.min(wv,5)*.2,life:800});
  fpvTotal++;
  alertTxt='⚠ FPV-ДРОН ЛЕТИТ НА ТЕБЯ!';alertT=140;snd(280,.28,'sawtooth',.12,680);
-}
-function spawnMedkit(){
- const a=Math.random()*6.283,r=140+Math.random()*Math.min(360,Math.max(W,H)*.45);
- const mx=clamp(P.x+Math.cos(a)*r,-920,920),my=clamp(P.y+Math.sin(a)*r,-920,920);
- medkits.push({x:mx,y:my,bob:Math.random()*6.283});
 }
 function burst(bx,by,col,n,s){
  for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(.3+Math.random())*s;parts.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:2+Math.random()*3,col,life:25+Math.random()*15,max:40})}
@@ -114,23 +105,9 @@ function step(){
  if(bannerT>0)bannerT--;
  else{
   if(wv>=2&&reconT>0){reconT--;if(reconT===0&&Math.random()<.45)spawnRecon()}
-  if(medkitQueue>0){medkitT--;if(medkitT<=0){spawnMedkit();medkitQueue--}}
   if(fpvQueue>0){fpvT--;if(fpvT<=0){spawnFpv();fpvQueue--;fpvT=Math.max(120,230-wv*16)+(Math.random()*110|0)}}
   if(left>0){spT--;if(spT<=0){spawn();left--;spT=Math.max(20,76-wv*9)+(Math.random()*16|0)}}
   else if(!drones.length&&!fpvDrones.length&&fpvQueue<=0){wv++;if(wv>=WAVES.length){endGame(true);return}startWave();snd(330,.2,'triangle',.07,660)}
- }
- for(let i=medkits.length-1;i>=0;i--){
-  const mk=medkits[i];
-  mk.bob+=.08;
-  if(dist(mk,P)<32){
-   const healed=Math.min(MEDKIT_HEAL,MAXHP-hp);
-   hp=Math.min(MAXHP,hp+MEDKIT_HEAL);
-   medkitsCollected++;
-   burst(mk.x,mk.y,'#2fd06f',18,3.6);
-   burst(mk.x,mk.y,'#ffffff',8,2.2);
-   snd(healed>0?520:390,.22,'triangle',.09,healed>0?880:520);
-   medkits.splice(i,1);
-  }
  }
  for(const n of notes){n.x+=n.vx;n.y+=n.vy;n.life--}
  notes=notes.filter(n=>n.life>0);
@@ -174,7 +151,7 @@ function hit(px,py){
  return false;
 }
 const fb=()=>({x:W-80*u,y:H-170*u,r:58*u});
-function getEndExtraCount(){return (reconTotal>0?1:0)+(fpvTotal>0?1:0)+(medkitsCollected>0?1:0)}
+function getEndExtraCount(){return (reconTotal>0?1:0)+(fpvTotal>0?1:0)}
 const sb=()=>({x:W/2-110*u,y:H*(.66+getEndExtraCount()*.04),w:220*u,h:58*u});
 function aimTo(e){
  const px=e.clientX,py=e.clientY;
@@ -215,16 +192,6 @@ function world(){
   const s=14+h%5*3;x.fillStyle=`rgb(${s},${s+8},${s+16})`;x.fillRect(i*B+7,j*B+7,B-14,B-14);
   x.fillStyle='rgba(245,196,83,.55)';
   for(let k=0;k<4;k++)if(((h>>>(k*4+3))&7)<2)x.fillRect(i*B+14+((h>>>k)%5)*14,j*B+14+k*16,3,3);
- }
- for(const mk of medkits){
-  const by=Math.sin(mk.bob)*3;
-  x.save();x.translate(mk.x,mk.y+by);
-  x.fillStyle='rgba(47,208,111,.24)';x.beginPath();x.arc(0,0,24+Math.sin(mk.bob*1.5)*2,0,7);x.fill();
-  x.fillStyle='#f4f7fb';x.strokeStyle='#2fd06f';x.lineWidth=2.5;
-  box(-13,-10,26,20,4);x.fill();x.stroke();
-  x.fillStyle='#e53935';
-  x.fillRect(-3,-6,6,12);x.fillRect(-6,-3,12,6);
-  x.restore();
  }
  for(const n of notes){x.strokeStyle='#ffe382';x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(n.x,n.y);x.lineTo(n.x-n.vx*1.8,n.y-n.vy*1.8);x.stroke()}
  for(const d of drones){
@@ -353,7 +320,6 @@ function draw(){
  x.fillStyle='#0a1219';x.fillRect(0,0,W,H);
  world();
  if(st==='play'){
-  for(const mk of medkits)arrow(mk.x,mk.y,'rgba(47,208,111,.9)');
   for(const d of drones)arrow(d.x,d.y);
   for(const r of reconDrones)arrow(r.x,r.y,'rgba(77,201,255,.85)');
   for(const f of fpvDrones)arrow(f.x,f.y,'#ff9a2e');
@@ -371,11 +337,8 @@ function draw(){
   if(bannerT>0){
    x.globalAlpha=Math.min(1,bannerT/25);
    txt(`Волна ${wv+1} из ${WAVES.length}`,W/2,H*.3,56*u,'#fff','center');
-   const fpvCnt=FPV_WAVES[wv]||0,mkCnt=MEDKIT_WAVES[wv]||0;
-   const info=[`Шахедов: ${WAVES[wv]}`];
-   if(fpvCnt>0)info.push(`FPV: ${fpvCnt}`);
-   if(mkCnt>0)info.push(`Аптечка: +${MEDKIT_HEAL} HP`);
-   txt(info.join(' · '),W/2,H*.3+38*u,28*u,'#2fd06f','center');
+   const fpvCnt=FPV_WAVES[wv]||0;
+   txt(fpvCnt>0?`Шахедов: ${WAVES[wv]} · FPV: ${fpvCnt}`:`Шахедов: ${WAVES[wv]}`,W/2,H*.3+38*u,28*u,'#2fd06f','center');
    if(wv===0){txt('Левый джойстик: движение. Кнопка огня справа: стреляет туда, куда смотрит ствол',W/2,H*.3+80*u,17*u,'#cfd8e3','center');txt('Ствол смотрит туда, куда идёшь. Тяни палец по кнопке огня, чтобы прицелиться (мышь: курсор + клик)',W/2,H*.3+106*u,17*u,'#cfd8e3','center')}
    x.globalAlpha=1;
   }
@@ -384,7 +347,7 @@ function draw(){
   if(st==='menu'){
    txt('ГЕРОЙ',W/2,H*.28,64*u,'#f5c453','center');txt('ПРОТИВ ШАХЕДОВ',W/2,H*.28+44*u,38*u,'#fff','center');
    txt(`${WAVES.length} волн · ${TOTAL} шахедов · 20 монет за каждый`,W/2,H*.28+80*u,18*u,'#9aa3b2','center');
-   txt('У героя 20 HP. Аптечки (+5 HP) появляются с 4-й волны.',W/2,H*.28+106*u,16*u,'#9aa3b2','center');
+   txt('У героя 20 HP. Шахед — минус 1 HP, FPV — минус 2 HP.',W/2,H*.28+106*u,16*u,'#9aa3b2','center');
    btn('Играть');
   }else{
    txt(won?'ПОБЕДА!':'ПОРАЖЕНИЕ',W/2,H*.24,64*u,won?'#2fd06f':'#ff5a5a','center');
@@ -392,7 +355,6 @@ function draw(){
    const ln=[['Сбито шахедов',kills+' из '+TOTAL]];
    if(reconTotal>0)ln.push(['Сбито дронов',reconKills+' из '+reconTotal]);
    if(fpvTotal>0)ln.push(['Сбито FPV',fpvKills+' из '+fpvTotal]);
-   if(medkitsCollected>0)ln.push(['Взято аптечек',medkitsCollected+' из 4']);
    ln.push(['Заработано монет',kills*20+reconKills*50+fpvKills*35],['Волн пройдено',(won?WAVES.length:wv)+' из '+WAVES.length],['Здоровье героя',hp+' из '+MAXHP]);
    ln.forEach((r,i)=>{const y=H*.24+90*u+i*38*u;txt(r[0],W/2-140*u,y,20*u,'#9aa3b2');txt(r[1],W/2+140*u,y,24*u,'#fff','right')});
    btn('Играть снова');
