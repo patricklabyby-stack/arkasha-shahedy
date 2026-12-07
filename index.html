@@ -18,9 +18,9 @@ const cv=document.getElementById('c'),x=cv.getContext('2d');
 let W,H,dpr,u,cx,cy;var JB={x:0,y:0},sid=null;
 function fit(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;u=Math.max(.85,Math.min(1.3,Math.min(W,H*.6)/400));cx=W/2;cy=H*.55;if(sid===null){JB.x=100*u;JB.y=H-150*u}}
 addEventListener('resize',fit);fit();
-const WAVES=[5,10,15,20,40],TOTAL=90,B=90,MAXHP=20;
+const WAVES=[5,10,15,20,40,50,60],FPV_WAVES=[0,0,2,3,5,7,10],TOTAL=200,B=90,MAXHP=20;
 // Сюда можно вставить data:image/jpeg;base64,... своего изображения (только если у вас есть на него права или согласие человека)
-const FACE_SRC="data:image/jpeg;base64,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";
+const FACE_SRC="data:image/jpeg;base64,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";
 const face=new Image();
 if(FACE_SRC)face.src=FACE_SRC;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -42,12 +42,12 @@ const P={x:0,y:0,a:-Math.PI/2};
 let notes=[],drones=[],reconDrones=[],fpvDrones=[],parts=[],mouseAim=false;
 const keys={};
 function startWave(){
- left=WAVES[wv];bannerT=130;spT=60;
- // Разведдрон появляется только начиная с 3-й волны (wv >= 2)
+ left=WAVES[wv];bannerT=130;spT=55;
+ // Разведдрон появляется начиная с 3-й волны (wv >= 2)
  reconT=wv>=2?(200+(Math.random()*240|0)):0;
- // FPV-дроны появляются только на 4-й (wv === 3) и 5-й (wv === 4) волнах
- fpvQueue=(wv===3||wv===4)?(1+(Math.random()<.6?1:0)):0;
- fpvT=110+(Math.random()*90|0);
+ // FPV-дроны строго по таблице волн
+ fpvQueue=FPV_WAVES[wv]||0;
+ fpvT=fpvQueue>0?(95+(Math.random()*80|0)):0;
 }
 function startGame(){
  P.x=0;P.y=0;P.a=-Math.PI/2;kills=0;reconKills=0;reconTotal=0;fpvKills=0;fpvTotal=0;fpvQueue=0;alertT=0;hp=MAXHP;wv=0;flash=0;fireCd=0;mvx=mvy=0;walk=0;manual=false;
@@ -57,22 +57,21 @@ function endGame(w){won=w;st='end';snd(w?660:90,.6,w?'triangle':'sawtooth',.1,w?
 function spawn(){
  const a=Math.random()*6.283,r=Math.max(W,H)*.75+150;
  const px=P.x+Math.cos(a)*r,py=P.y+Math.sin(a)*r;
- drones.push({x:px,y:py,a:Math.atan2(P.y-py,P.x-px),sp:1.7+wv*.22+Math.random()*.3});
+ drones.push({x:px,y:py,a:Math.atan2(P.y-py,P.x-px),sp:1.7+Math.min(wv,5)*.2+Math.random()*.3});
 }
 function spawnRecon(){
  if(wv<2)return;
  const a=Math.random()*6.283,r=Math.max(W,H)*.75+160;
  const px=P.x+Math.cos(a)*r,py=P.y+Math.sin(a)*r;
  const offset=(Math.random()-.5)*.8;
- reconDrones.push({x:px,y:py,a:Math.atan2(P.y-py,P.x-px)+offset,sp:2.8+wv*.2,life:650});
+ reconDrones.push({x:px,y:py,a:Math.atan2(P.y-py,P.x-px)+offset,sp:2.8+Math.min(wv,5)*.18,life:650});
  reconTotal++;
  alertTxt='РАЗВЕДДРОН В ВОЗДУХЕ';alertT=110;snd(740,.14,'sine',.07,980);
 }
 function spawnFpv(){
- if(wv<3)return;
  const a=Math.random()*6.283,r=Math.max(W,H)*.65+120;
  const px=P.x+Math.cos(a)*r,py=P.y+Math.sin(a)*r;
- fpvDrones.push({x:px,y:py,a:Math.atan2(P.y-py,P.x-px),sp:2.4+wv*.22,life:800});
+ fpvDrones.push({x:px,y:py,a:Math.atan2(P.y-py,P.x-px),sp:2.4+Math.min(wv,5)*.2,life:800});
  fpvTotal++;
  alertTxt='⚠ FPV-ДРОН ЛЕТИТ НА ТЕБЯ!';alertT=140;snd(280,.28,'sawtooth',.12,680);
 }
@@ -96,7 +95,7 @@ function step(){
  if(keys.ArrowUp||keys.KeyW)my-=1;if(keys.ArrowDown||keys.KeyS)my+=1;
  const m=Math.hypot(mx,my),k=m>.05?Math.min(1,m)/m:0;
  mvx=mx*k;mvy=my*k;
-P.x+=mvx*2.2;P.y+=mvy*2.2;
+ P.x+=mvx*2.2;P.y+=mvy*2.2;
  walk+=Math.hypot(mvx,mvy)*.32;
  const o=Math.hypot(P.x,P.y);if(o>1000){P.x*=1000/o;P.y*=1000/o}
  const firing=fid!==null||keys.Space||keys.KeyJ;
@@ -106,9 +105,9 @@ P.x+=mvx*2.2;P.y+=mvy*2.2;
  if(bannerT>0)bannerT--;
  else{
   if(wv>=2&&reconT>0){reconT--;if(reconT===0&&Math.random()<.45)spawnRecon()}
-  if(wv>=3&&fpvQueue>0){fpvT--;if(fpvT<=0){spawnFpv();fpvQueue--;fpvT=240+(Math.random()*180|0)}}
-  if(left>0){spT--;if(spT<=0){spawn();left--;spT=Math.max(30,80-wv*9)+(Math.random()*20|0)}}
-  else if(!drones.length&&!fpvDrones.length){wv++;if(wv>=5){endGame(true);return}startWave();snd(330,.2,'triangle',.07,660)}
+  if(fpvQueue>0){fpvT--;if(fpvT<=0){spawnFpv();fpvQueue--;fpvT=Math.max(120,230-wv*16)+(Math.random()*110|0)}}
+  if(left>0){spT--;if(spT<=0){spawn();left--;spT=Math.max(20,76-wv*9)+(Math.random()*16|0)}}
+  else if(!drones.length&&!fpvDrones.length&&fpvQueue<=0){wv++;if(wv>=WAVES.length){endGame(true);return}startWave();snd(330,.2,'triangle',.07,660)}
  }
  for(const n of notes){n.x+=n.vx;n.y+=n.vy;n.life--}
  notes=notes.filter(n=>n.life>0);
@@ -295,7 +294,7 @@ function hud(){
  const T=14,c=[14,14+105*u,14+170*u];
  txt('Баланс',c[0],T+14*u,13*u,'#9aa3b2');txt(kills*20+reconKills*50+fpvKills*35,c[0]+30*u,T+46*u,34*u);x.fillStyle='#f5c453';x.beginPath();x.arc(c[0]+12*u,T+36*u,11*u,0,7);x.fill();
  txt('Волна',c[2],T+14*u,13*u,'#9aa3b2');
- txt(Math.min(wv+1,5),c[2],T+46*u,34*u);txt('ещё '+(left+drones.length),c[2]+24*u,T+46*u,22*u,'#2fd06f');
+ txt(Math.min(wv+1,WAVES.length),c[2],T+46*u,34*u);txt('ещё '+(left+drones.length+fpvQueue+fpvDrones.length),c[2]+24*u,T+46*u,22*u,'#2fd06f');
  txt('HP',14,T+76*u,15*u,'#9aa3b2');
  for(let i=0;i<MAXHP;i++){x.fillStyle=i<hp?(hp<=6?'#ff5a5a':'#2fd06f'):'rgba(255,255,255,.12)';x.fillRect(40*u+i*15*u,T+64*u,11*u,14*u)}
  x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=2;x.beginPath();x.arc(W-34*u,T+28*u,20*u,0,7);x.stroke();
@@ -337,8 +336,9 @@ function draw(){
   }
   if(bannerT>0){
    x.globalAlpha=Math.min(1,bannerT/25);
-   txt(`Волна ${wv+1} из 5`,W/2,H*.3,56*u,'#fff','center');
-   txt('Шахедов: '+WAVES[wv],W/2,H*.3+38*u,28*u,'#2fd06f','center');
+   txt(`Волна ${wv+1} из ${WAVES.length}`,W/2,H*.3,56*u,'#fff','center');
+   const fpvCnt=FPV_WAVES[wv]||0;
+   txt(fpvCnt>0?`Шахедов: ${WAVES[wv]} · FPV: ${fpvCnt}`:`Шахедов: ${WAVES[wv]}`,W/2,H*.3+38*u,28*u,'#2fd06f','center');
    if(wv===0){txt('Левый джойстик: движение. Кнопка огня справа: стреляет туда, куда смотрит ствол',W/2,H*.3+80*u,17*u,'#cfd8e3','center');txt('Ствол смотрит туда, куда идёшь. Тяни палец по кнопке огня, чтобы прицелиться (мышь: курсор + клик)',W/2,H*.3+106*u,17*u,'#cfd8e3','center')}
    x.globalAlpha=1;
   }
@@ -346,8 +346,8 @@ function draw(){
   x.fillStyle='rgba(6,10,16,.8)';x.fillRect(0,0,W,H);
   if(st==='menu'){
    txt('ГЕРОЙ',W/2,H*.28,64*u,'#f5c453','center');txt('ПРОТИВ ШАХЕДОВ',W/2,H*.28+44*u,38*u,'#fff','center');
-   txt('5 волн · 90 шахедов · 20 монет за каждый',W/2,H*.28+80*u,18*u,'#9aa3b2','center');
-   txt('У героя 20 HP. Каждый долетевший шахед — минус 1 HP.',W/2,H*.28+106*u,16*u,'#9aa3b2','center');
+   txt(`${WAVES.length} волн · ${TOTAL} шахедов · 20 монет за каждый`,W/2,H*.28+80*u,18*u,'#9aa3b2','center');
+   txt('У героя 20 HP. Шахед — минус 1 HP, FPV — минус 2 HP.',W/2,H*.28+106*u,16*u,'#9aa3b2','center');
    btn('Играть');
   }else{
    txt(won?'ПОБЕДА!':'ПОРАЖЕНИЕ',W/2,H*.24,64*u,won?'#2fd06f':'#ff5a5a','center');
@@ -355,7 +355,7 @@ function draw(){
    const ln=[['Сбито шахедов',kills+' из '+TOTAL]];
    if(reconTotal>0)ln.push(['Сбито дронов',reconKills+' из '+reconTotal]);
    if(fpvTotal>0)ln.push(['Сбито FPV',fpvKills+' из '+fpvTotal]);
-   ln.push(['Заработано монет',kills*20+reconKills*50+fpvKills*35],['Волн пройдено',(won?5:wv)+' из 5'],['Здоровье героя',hp+' из '+MAXHP]);
+   ln.push(['Заработано монет',kills*20+reconKills*50+fpvKills*35],['Волн пройдено',(won?WAVES.length:wv)+' из '+WAVES.length],['Здоровье героя',hp+' из '+MAXHP]);
    ln.forEach((r,i)=>{const y=H*.24+90*u+i*38*u;txt(r[0],W/2-140*u,y,20*u,'#9aa3b2');txt(r[1],W/2+140*u,y,24*u,'#fff','right')});
    btn('Играть снова');
   }
