@@ -96,7 +96,7 @@ function step(){
  if(keys.ArrowUp||keys.KeyW)my-=1;if(keys.ArrowDown||keys.KeyS)my+=1;
  const m=Math.hypot(mx,my),k=m>.05?Math.min(1,m)/m:0;
  mvx=mx*k;mvy=my*k;
- P.x+=mvx*3.6;P.y+=mvy*3.6;
+P.x+=mvx*2.2;P.y+=mvy*2.2;
  walk+=Math.hypot(mvx,mvy)*.32;
  const o=Math.hypot(P.x,P.y);if(o>1000){P.x*=1000/o;P.y*=1000/o}
  const firing=fid!==null||keys.Space||keys.KeyJ;
